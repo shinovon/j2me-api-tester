@@ -29,8 +29,9 @@ public class A extends MIDlet implements CommandListener {
 	}
 	
 	void init() {
-		Display display = Display.getDisplay(this);
+		Display display = null;
 		if (!headless) {
+			display = Display.getDisplay(this);
 			display.setCurrent(new Form("Loading"));
 			
 			form = new Form("api tester v" + getAppProperty("MIDlet-Version"));
@@ -93,7 +94,7 @@ public class A extends MIDlet implements CommandListener {
 					sb.append(" (phoneME)");
 				}
 			} else if (checkClass("com.arm.cldc.mas.GlobalLock")) {
-				sb.append("KVM, ARM/Sun");
+				sb.append("KVM, ARM/Sun (likely S40v6+)");
 			} else if (checkClass("com.sun.kvem.DeviceConfiguration")) {
 				sb.append("KVM, Sun (KVEM)");
 			} else if (checkClass("com.sun.midp.Main")
@@ -253,7 +254,7 @@ public class A extends MIDlet implements CommandListener {
 				// S60v3.2+, s40 with nokia ui v1.6+, asha
 				"", ":com.nokia.mid.ui.version",
 				"1.6", "com.nokia.mid.ui.VirtualKeyboard",
-				"1.4", "com.nokia.mid.ui.TextEditor",
+//				"1.4", "com.nokia.mid.ui.TextEditor",
 				// S40v6+
 				"1.1c", ":com.nokia.mid.ui.customfontsize",
 				"1.1b", "com.nokia.mid.ui.Clipboard",
