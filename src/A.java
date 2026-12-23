@@ -92,6 +92,8 @@ public class A extends MIDlet implements CommandListener {
 				sb.append("CLDC Hotspot Implementation, Sun");
 				if (checkClass("javax.microedition.midlet.MIDletTunnelImpl")) {
 					sb.append(" (phoneME)");
+				} else if (checkClass("com.symbian.lcdjava.lang.SystemExtensions")) {
+					sb.append(" (Symbian)");
 				}
 			} else if (checkClass("com.arm.cldc.mas.GlobalLock")) {
 				sb.append("KVM, ARM/Sun (likely S40v6+)");
@@ -109,7 +111,8 @@ public class A extends MIDlet implements CommandListener {
 					|| checkClass("com.sun.cldc.io.ConsoleOutputStream")
 					|| checkClass("com.sun.cldc.i18n.uclc.DefaultCaseConverter")
 					|| checkClass("com.sun.kvm.io.ConsoleOutputStream")) {
-				sb.append("KVM, Sun (CLDC)");		    
+				sb.append("KVM, Sun");
+				sb.append(checkClass("com.symbian.lcdjava.lang.SystemExtensions") ? " (Symbian)" : " (CLDC)");
 			} else if (checkClass("MahoTrans.IJavaObject")) {
 				sb.append("MahoTrans");
 			} else {
